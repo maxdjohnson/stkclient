@@ -65,10 +65,10 @@
       "groupName": "uv toolchain"
     },
     {
-      "description": "Python maintenance stays on 3.12; support changes are deliberate",
+      "description": "Python maintenance stays on 3.13; support changes are deliberate",
       "matchManagers": ["asdf", "pyenv", "github-actions"],
       "matchDepNames": ["python"],
-      "allowedVersions": "/^3\\.12\\./",
+      "allowedVersions": "/^3\\.13\\./",
       "groupName": "maintenance Python"
     },
     {
