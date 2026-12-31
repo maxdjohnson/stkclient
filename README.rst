@@ -104,8 +104,8 @@ Development
 -----------
 
 Install uv_ 0.13.0 or later, then create the development environment and run the
-tools directly. The checked-in ``.python-version`` selects Python 3.13; uv
-downloads it automatically if needed.
+tools directly. The checked-in ``.python-version`` selects the maintenance
+Python series. uv downloads it automatically if needed.
 
 .. code:: console
 
@@ -173,8 +173,11 @@ environment does not need to be activated when committing.
 
 CI tests Python 3.11 through 3.15 and runs the newest version on Linux, macOS,
 and Windows. The minimum Python version follows the `Python support schedule`_.
-Maintenance tools run on Python 3.13. Pull requests also build the
-release distributions; publishing remains limited to pushes to the main branch.
+Renovate updates the maintenance Python pin in ``.tool-versions``. When the
+minor version changes, GitHub Actions updates ``.python-version``, Read the
+Docs, the uv maintenance groups and ``uv.lock`` on the same PR. To sync a
+manual change, run ``python .github/sync_maintenance_python.py`` followed by
+``uv lock``. These updates leave the library's minimum Python version unchanged.
 
 .. _Python support schedule: https://devguide.python.org/versions/
 .. _uv: https://docs.astral.sh/uv/getting-started/installation/

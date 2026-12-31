@@ -73,7 +73,7 @@ typing = [
 [tool.uv]
 required-version = ">=0.13.0"
 
-# Run maintenance tools on Python 3.13 independently of the package's runtime floor.
+# Maintenance groups follow .tool-versions independently of the package's runtime floor.
 [tool.uv.dependency-groups]
 dev = {requires-python = ">=3.13"}
 audit = {requires-python = ">=3.13"}
