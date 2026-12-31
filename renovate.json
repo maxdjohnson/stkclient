@@ -16,9 +16,6 @@
   "platformAutomerge": true,
   "automergeStrategy": "squash",
   "rebaseWhen": "behind-base-branch",
-  "gitIgnoredAuthors": [
-    "41898282+github-actions[bot]@users.noreply.github.com"
-  ],
   "prConcurrentLimit": 5,
   "rangeStrategy": "bump",
   "lockFileMaintenance": {
@@ -68,19 +65,12 @@
       "groupName": "uv toolchain"
     },
     {
-      "description": "Track stable Python 3 releases for maintenance in .tool-versions",
-      "matchManagers": ["asdf"],
+      "description": "Group maintenance Python updates independently of library support",
+      "matchManagers": ["asdf", "pyenv", "github-actions"],
       "matchDepNames": ["python"],
-      "allowedVersions": "/^3\\.\\d+\\.\\d+$/",
-      "branchTopic": "maintenance-python"
+      "groupName": "maintenance Python"
     },
     {
-      "description": "Derive .python-version from .tool-versions in the maintenance workflow",
-      "matchManagers": ["pyenv"],
-      "enabled": false
-    },
-    {
-      "description": "Keep the library's supported Python range independent of maintenance",
       "matchDepTypes": ["requires-python"],
       "enabled": false
     }

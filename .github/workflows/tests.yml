@@ -96,6 +96,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
+        id: python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version-file: .tool-versions
@@ -105,14 +106,15 @@ jobs:
         with:
           version: "0.13.15"
           enable-cache: true
-          cache-suffix: ${{ matrix.check }}-${{ hashFiles('.python-version') }}
+          python-version: ${{ steps.python.outputs.python-version }}
+          cache-suffix: ${{ matrix.check }}-${{ steps.python.outputs.python-version }}
 
       - name: Restore pre-commit cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         if: matrix.check == 'pre-commit'
         with:
           path: ~/.cache/pre-commit
-          key: pre-commit-${{ runner.os }}-${{ hashFiles('.python-version', '.pre-commit-config.yaml', 'uv.lock') }}
+          key: pre-commit-${{ runner.os }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('.pre-commit-config.yaml', 'uv.lock') }}
 
       - name: Install check dependencies
         run: >-
@@ -167,6 +169,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
+        id: python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version-file: .tool-versions
@@ -176,7 +179,8 @@ jobs:
         with:
           version: "0.13.15"
           enable-cache: true
-          cache-suffix: coverage
+          python-version: ${{ steps.python.outputs.python-version }}
+          cache-suffix: coverage-${{ steps.python.outputs.python-version }}
 
       - name: Download coverage data
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -210,15 +214,15 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        id: python
         with:
           python-version-file: .tool-versions
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
           version: "0.13.15"
+          python-version: ${{ steps.python.outputs.python-version }}
       - name: Check lockfile and build wheel and sdist
         run: |
-          python .github/sync_maintenance_python.py
-          git diff --exit-code
           uv lock --check
           uv build --no-sources
       - name: Check installed wheel

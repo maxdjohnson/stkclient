@@ -173,11 +173,10 @@ environment does not need to be activated when committing.
 
 CI tests Python 3.11 through 3.15 and runs the newest version on Linux, macOS,
 and Windows. The minimum Python version follows the `Python support schedule`_.
-Renovate updates the maintenance Python pin in ``.tool-versions``. When the
-minor version changes, GitHub Actions updates ``.python-version``, Read the
-Docs, the uv maintenance groups and ``uv.lock`` on the same PR. To sync a
-manual change, run ``python .github/sync_maintenance_python.py`` followed by
-``uv lock``. These updates leave the library's minimum Python version unchanged.
+CI reads the maintenance Python version from ``.tool-versions``. Renovate
+groups updates to that file and ``.python-version`` in one PR. Pull requests
+also build the release distributions. Publishing remains limited to pushes
+to the main branch.
 
 .. _Python support schedule: https://devguide.python.org/versions/
 .. _uv: https://docs.astral.sh/uv/getting-started/installation/
