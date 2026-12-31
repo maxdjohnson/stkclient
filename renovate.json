@@ -65,10 +65,9 @@
       "groupName": "uv toolchain"
     },
     {
-      "description": "Python maintenance stays on 3.13; support changes are deliberate",
+      "description": "Group maintenance Python updates independently of library support",
       "matchManagers": ["asdf", "pyenv", "github-actions"],
       "matchDepNames": ["python"],
-      "allowedVersions": "/^3\\.13\\./",
       "groupName": "maintenance Python"
     },
     {
